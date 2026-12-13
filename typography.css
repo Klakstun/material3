@@ -1,0 +1,72 @@
+/* typography.css — M3 type scale tokens, plus sensible defaults for the
+   native text elements. The element defaults live in :where(), so they have
+   ZERO specificity: any rule you write beats them. */
+:root {
+  --md-sys-typescale-display-large:  400 3.5625rem/4rem    var(--md-ref-typeface-brand);
+  --md-sys-typescale-display-medium: 400 2.8125rem/3.25rem var(--md-ref-typeface-brand);
+  --md-sys-typescale-display-small:  400 2.25rem/2.75rem   var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-large:  400 2rem/2.5rem      var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-medium: 400 1.75rem/2.25rem  var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-small:  400 1.5rem/2rem      var(--md-ref-typeface-brand);
+  --md-sys-typescale-title-large:  400 1.375rem/1.75rem var(--md-ref-typeface-brand);
+  --md-sys-typescale-title-medium: 500 1rem/1.5rem      var(--md-ref-typeface-plain);
+  --md-sys-typescale-title-small:  500 .875rem/1.25rem  var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-large:  400 1rem/1.5rem      var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-medium: 400 .875rem/1.25rem  var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-small:  400 .75rem/1rem      var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-large:  500 .875rem/1.25rem var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-medium: 500 .75rem/1rem     var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-small:  500 .6875rem/1rem   var(--md-ref-typeface-plain);
+
+  --md-sys-typescale-display-large-tracking: -.015625rem;
+  --md-sys-typescale-display-medium-tracking: 0;
+  --md-sys-typescale-display-small-tracking: 0;
+  --md-sys-typescale-headline-large-tracking: 0;
+  --md-sys-typescale-headline-medium-tracking: 0;
+  --md-sys-typescale-headline-small-tracking: 0;
+  --md-sys-typescale-title-large-tracking: 0;
+  --md-sys-typescale-title-medium-tracking: .009375rem;
+  --md-sys-typescale-title-small-tracking: .00625rem;
+  --md-sys-typescale-body-large-tracking: .03125rem;
+  --md-sys-typescale-body-medium-tracking: .015625rem;
+  --md-sys-typescale-body-small-tracking: .025rem;
+  --md-sys-typescale-label-large-tracking: .00625rem;
+  --md-sys-typescale-label-medium-tracking: .03125rem;
+  --md-sys-typescale-label-small-tracking: .03125rem;
+}
+
+/* ---- native text elements -> type roles ---------------------------------- */
+:where(body) {
+  margin: 0;
+  background-color: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font: var(--md-sys-typescale-body-large);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+}
+:where(h1) { margin: 0 0 .5em; font: var(--md-sys-typescale-headline-large);  letter-spacing: var(--md-sys-typescale-headline-large-tracking); }
+:where(h2) { margin: 0 0 .5em; font: var(--md-sys-typescale-headline-medium); letter-spacing: var(--md-sys-typescale-headline-medium-tracking); }
+:where(h3) { margin: 0 0 .5em; font: var(--md-sys-typescale-headline-small);  letter-spacing: var(--md-sys-typescale-headline-small-tracking); }
+:where(h4) { margin: 0 0 .5em; font: var(--md-sys-typescale-title-large);     letter-spacing: var(--md-sys-typescale-title-large-tracking); }
+:where(h5) { margin: 0 0 .5em; font: var(--md-sys-typescale-title-medium);    letter-spacing: var(--md-sys-typescale-title-medium-tracking); }
+:where(h6) { margin: 0 0 .5em; font: var(--md-sys-typescale-title-small);     letter-spacing: var(--md-sys-typescale-title-small-tracking); }
+:where(p)  { margin: 0 0 1em; }
+:where(small) { font: var(--md-sys-typescale-body-small); letter-spacing: var(--md-sys-typescale-body-small-tracking); }
+:where(a:not([role="button"])) { color: var(--md-sys-color-primary); text-underline-offset: .2em; }
+:where(code, kbd, samp) { padding: .1em .35em; border-radius: var(--md-sys-shape-corner-extra-small); background-color: var(--md-sys-color-surface-container-high); font-size: .9em; }
+
+/* Opt-in utility for any element: <div typescale="title-medium"> */
+[typescale="display-large"]   { font: var(--md-sys-typescale-display-large);   letter-spacing: var(--md-sys-typescale-display-large-tracking); }
+[typescale="display-medium"]  { font: var(--md-sys-typescale-display-medium);  letter-spacing: var(--md-sys-typescale-display-medium-tracking); }
+[typescale="display-small"]   { font: var(--md-sys-typescale-display-small);   letter-spacing: var(--md-sys-typescale-display-small-tracking); }
+[typescale="headline-large"]  { font: var(--md-sys-typescale-headline-large);  letter-spacing: var(--md-sys-typescale-headline-large-tracking); }
+[typescale="headline-medium"] { font: var(--md-sys-typescale-headline-medium); letter-spacing: var(--md-sys-typescale-headline-medium-tracking); }
+[typescale="headline-small"]  { font: var(--md-sys-typescale-headline-small);  letter-spacing: var(--md-sys-typescale-headline-small-tracking); }
+[typescale="title-large"]     { font: var(--md-sys-typescale-title-large);     letter-spacing: var(--md-sys-typescale-title-large-tracking); }
+[typescale="title-medium"]    { font: var(--md-sys-typescale-title-medium);    letter-spacing: var(--md-sys-typescale-title-medium-tracking); }
+[typescale="title-small"]     { font: var(--md-sys-typescale-title-small);     letter-spacing: var(--md-sys-typescale-title-small-tracking); }
+[typescale="body-large"]      { font: var(--md-sys-typescale-body-large);      letter-spacing: var(--md-sys-typescale-body-large-tracking); }
+[typescale="body-medium"]     { font: var(--md-sys-typescale-body-medium);     letter-spacing: var(--md-sys-typescale-body-medium-tracking); }
+[typescale="body-small"]      { font: var(--md-sys-typescale-body-small);      letter-spacing: var(--md-sys-typescale-body-small-tracking); }
+[typescale="label-large"]     { font: var(--md-sys-typescale-label-large);     letter-spacing: var(--md-sys-typescale-label-large-tracking); }
+[typescale="label-medium"]    { font: var(--md-sys-typescale-label-medium);    letter-spacing: var(--md-sys-typescale-label-medium-tracking); }
+[typescale="label-small"]     { font: var(--md-sys-typescale-label-small);     letter-spacing: var(--md-sys-typescale-label-small-tracking); }

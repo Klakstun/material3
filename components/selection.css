@@ -1,0 +1,120 @@
+/* selection.css — checkbox, radio, switch, slider. All four are the NATIVE
+   <input>, repainted with appearance:none, so keyboard, forms, :checked and
+   validation keep working.
+
+     <label><input type="checkbox"> Label</label>
+     <label><input type="radio" name="g"> Label</label>
+     <label><input type="checkbox" role="switch"> Label</label>    (or the `switch` attribute)
+     <input type="range" aria-label="Volume">
+
+   Everything is anchored with :where() (zero specificity) so chips and
+   segmented buttons, which also contain checkboxes/radios, can override.
+   Note: `indeterminate` is a DOM property, not an HTML attribute, so you can't
+   set it from markup. The style is here for when your code sets it. */
+
+/* a label that wraps a checkbox/radio/switch lays out as a row */
+label:has(> input:is([type="checkbox"], [type="radio"])):not([variant="chip"], fieldset[variant="segmented"] > *) {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  min-height: 48px;
+  color: var(--md-sys-color-on-surface);
+  font: var(--md-sys-typescale-body-large);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+  cursor: pointer;
+  &:has(> input:disabled) { opacity: var(--md-sys-state-disabled-content-opacity); pointer-events: none; cursor: default; }
+}
+
+/* ---- checkbox & radio share a 40px round hit area / state layer ----------- */
+:where(input[type="checkbox"]:not([role="switch"], [switch]), input[type="radio"]) {
+  --_accent: var(--md-sys-color-primary);
+  --_off: var(--md-sys-color-on-surface-variant);
+  appearance: none;
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  border-radius: 50%;
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+  &::before, &::after { content: ""; position: absolute; box-sizing: border-box; transition: all var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard); }
+  &:hover  { background-color: color-mix(in srgb, var(--_off) 8%, transparent); }
+  &:active { background-color: color-mix(in srgb, var(--_off) 10%, transparent); }
+  &:is(:checked, :indeterminate):hover { background-color: color-mix(in srgb, var(--_accent) 8%, transparent); }
+  &:is(:user-invalid, [aria-invalid="true"]) { --_accent: var(--md-sys-color-error); --_off: var(--md-sys-color-error); }
+}
+
+/* checkbox: 18px box (inset 11px of 40px) + mask check mark */
+:where(input[type="checkbox"]:not([role="switch"], [switch]))::before { inset: 11px; border: 2px solid var(--_off); border-radius: 2px; }
+:where(input[type="checkbox"]:not([role="switch"], [switch]))::after {
+  inset: 11px;
+  background-color: var(--md-sys-color-on-primary);
+  opacity: 0;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+:where(input[type="checkbox"]:not([role="switch"], [switch])):is(:checked, :indeterminate)::before { border-color: var(--_accent); background-color: var(--_accent); }
+:where(input[type="checkbox"]:not([role="switch"], [switch])):is(:checked, :indeterminate)::after { opacity: 1; }
+:where(input[type="checkbox"]:not([role="switch"], [switch])):indeterminate::after {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 11h14v2H5z'/%3E%3C/svg%3E");
+}
+
+/* radio: 20px ring + 10px dot */
+:where(input[type="radio"])::before { inset: 10px; border: 2px solid var(--_off); border-radius: 50%; }
+:where(input[type="radio"])::after  { inset: 15px; border-radius: 50%; background-color: var(--_accent); transform: scale(0); }
+:where(input[type="radio"]):checked::before { border-color: var(--_accent); }
+:where(input[type="radio"]):checked::after  { transform: scale(1); }
+
+/* ---- switch: 52x32 track, handle grows when on / pressed ------------------- */
+:where(input[type="checkbox"]:is([role="switch"], [switch])) {
+  --_accent: var(--md-sys-color-primary);
+  appearance: none;
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 52px;
+  height: 32px;
+  margin: 0;
+  border: 2px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-surface-container-highest);
+  cursor: pointer;
+  transition: background-color var(--md-sys-motion-duration-short4), border-color var(--md-sys-motion-duration-short4);
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 6px;
+    width: 16px;
+    height: 16px;
+    margin-block-start: -8px;
+    border-radius: 50%;
+    background-color: var(--md-sys-color-outline);
+    transition: all var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+  }
+  &:hover::before { background-color: var(--md-sys-color-on-surface-variant); }
+  &:active::before { inset-inline-start: 0; width: 28px; height: 28px; margin-block-start: -14px; }
+  &:checked { border-color: var(--_accent); background-color: var(--_accent); }
+  &:checked::before { inset-inline-start: 20px; width: 24px; height: 24px; margin-block-start: -12px; background-color: var(--md-sys-color-on-primary); }
+  &:checked:active::before { inset-inline-start: 18px; width: 28px; height: 28px; margin-block-start: -14px; }
+}
+
+/* ---- slider -----------------------------------------------------------------
+   Honest limitation: a custom filled "active track" needs the current value as
+   a CSS number, which only JavaScript can provide. So this is the browser's own
+   range control, themed with accent-color. */
+input[type="range"] {
+  display: block;
+  width: 100%;
+  min-width: 160px;
+  height: 40px;
+  margin: 0;
+  accent-color: var(--md-sys-color-primary);
+  cursor: pointer;
+  &:focus-visible { border-radius: var(--md-sys-shape-corner-full); }
+  &:disabled { opacity: var(--md-sys-state-disabled-content-opacity); cursor: default; }
+}

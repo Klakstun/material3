@@ -1,0 +1,44 @@
+/* cards.css — <article> is a card. Elevated by default.
+     <article variant="filled | outlined">
+   Typical content: a heading, <p>, <img>, and a <footer> for actions.
+   If the heading contains a link, the whole card becomes clickable and
+   gets hover/press feedback (the "stretched link" pattern):
+     <article><h2><a href="/x">Title</a></h2><p>…</p></article> */
+article {
+  --_bg: var(--md-sys-color-surface-container-low);
+  --_border: transparent;
+  --_shadow: var(--md-sys-elevation-1);
+
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--_border);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background-color: var(--_bg);
+  color: var(--md-sys-color-on-surface-variant);
+  box-shadow: var(--_shadow);
+  font: var(--md-sys-typescale-body-medium);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+  overflow-wrap: anywhere;             /* long words/URLs never blow the layout */
+
+  > :is(h1, h2, h3, h4) { margin: 0 0 8px; color: var(--md-sys-color-on-surface); font: var(--md-sys-typescale-title-large); letter-spacing: var(--md-sys-typescale-title-large-tracking); }
+  > p { margin: 0 0 8px; font: inherit; letter-spacing: inherit; }
+  > img { display: block; width: 100%; height: auto; margin-bottom: 12px; border-radius: var(--md-sys-shape-corner-small); }
+  > footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+  > :last-child { margin-bottom: 0; }
+
+  /* clickable card */
+  > :is(h1, h2, h3, h4) > a { color: inherit; text-decoration: none; }
+  > :is(h1, h2, h3, h4) > a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  &:has(> :is(h1, h2, h3, h4) > a):hover { --_shadow: var(--md-sys-elevation-2); }
+
+  &[aria-disabled="true"] { opacity: var(--md-sys-state-disabled-content-opacity); pointer-events: none; }
+}
+article[variant="filled"]   { --_bg: var(--md-sys-color-surface-container-highest); --_shadow: none; }
+article[variant="filled"]:has(> :is(h1, h2, h3, h4) > a):hover { --_shadow: var(--md-sys-elevation-1); }
+article[variant="outlined"] { --_bg: var(--md-sys-color-surface); --_border: var(--md-sys-color-outline-variant); --_shadow: none; }
+article[variant="outlined"]:has(> :is(h1, h2, h3, h4) > a):hover { --_shadow: var(--md-sys-elevation-1); }
+article[data-state="dragged"] { --_shadow: var(--md-sys-elevation-3); }

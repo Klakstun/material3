@@ -1,0 +1,169 @@
+/* text-fields.css
+   A text field is a <label> that wraps an <input> (or <textarea>) with a
+   placeholder, then a <span> for the label text and an optional <small> for
+   supporting text:
+
+     <label>
+       <input placeholder=" ">
+       <span>Name</span>
+       <small>Shown below the field</small>
+     </label>
+
+   Filled by default; <label variant="outlined"> for outlined.
+   The placeholder is REQUIRED (" " is fine): CSS uses :placeholder-shown to
+   tell whether the field is empty, which floats the label with no JS.
+   Errors: automatic on :user-invalid, or aria-invalid="true".
+
+   Search bar: <label><input type="search" placeholder="Search"></label>
+   Wrap-less search is not styled (an <input> can't draw its own icon). */
+
+label:has(> :is(input:not([type="search"]), textarea)[placeholder]) {
+  --_accent: var(--md-sys-color-primary);
+  --_label: var(--md-sys-color-on-surface-variant);
+  --_line: var(--md-sys-color-on-surface-variant);
+  --_text: var(--md-sys-color-on-surface);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  box-sizing: border-box;
+  min-width: 210px;
+  vertical-align: top;
+
+  /* input and label text share grid cell 1/1; supporting text is row 2 */
+  > :is(input, textarea) {
+    grid-area: 1 / 1;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 56px;
+    margin: 0;
+    padding: 24px 16px 8px;
+    border: 0;
+    outline: 0;
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--_text);
+    caret-color: var(--_accent);
+    font: var(--md-sys-typescale-body-large);
+    letter-spacing: var(--md-sys-typescale-body-large-tracking);
+    appearance: none;
+  }
+  > textarea { min-height: 96px; resize: vertical; }
+  /* placeholder text shows only once the label has floated out of the way */
+  > :is(input, textarea)::placeholder { color: transparent; }
+  > :is(input, textarea):focus::placeholder { color: var(--md-sys-color-on-surface-variant); }
+
+  > span {
+    grid-area: 1 / 1;
+    align-self: start;
+    justify-self: start;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding-inline: 16px;
+    overflow: hidden;
+    color: var(--_label);
+    font: var(--md-sys-typescale-body-large);
+    letter-spacing: var(--md-sys-typescale-body-large-tracking);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+    transform-origin: 0 0;
+    transform: translateY(16px);
+    transition: transform var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+                color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+  }
+
+  > small {
+    grid-area: 2 / 1;
+    padding: 4px 16px 0;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  /* floated label: focused, or has content */
+  &:has(> :is(input, textarea):is(:focus, :not(:placeholder-shown))) > span { transform: translateY(6px) scale(.75); }
+  &:has(> :is(input, textarea):focus) { --_label: var(--_accent); --_line: var(--_accent); }
+
+  &:has(> :is(input, textarea):is(:user-invalid, [aria-invalid="true"])) {
+    --_accent: var(--md-sys-color-error);
+    --_label: var(--md-sys-color-error);
+    --_line: var(--md-sys-color-error);
+    > small { color: var(--md-sys-color-error); }
+  }
+  &:has(> :is(input, textarea):disabled) {
+    --_text: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+    --_label: var(--_text);
+    --_line: var(--_text);
+    pointer-events: none;
+  }
+
+  /* ---- filled (default) ---- */
+  &:not([variant="outlined"]) {
+    > :is(input, textarea) {
+      border-radius: var(--md-sys-shape-corner-extra-small) var(--md-sys-shape-corner-extra-small) 0 0;
+      background-color: var(--md-sys-color-surface-container-highest);
+      box-shadow: inset 0 -1px 0 var(--_line);           /* inset: no layout shift on focus */
+      transition: box-shadow var(--md-sys-motion-duration-short4), background-color var(--md-sys-motion-duration-short4);
+    }
+    &:hover > :is(input, textarea):not(:focus) { background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, var(--md-sys-color-surface-container-highest)); }
+    > :is(input, textarea):focus { box-shadow: inset 0 -2px 0 var(--_accent); }
+    &:has(> :is(input, textarea):disabled) > :is(input, textarea) { background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 4%, transparent); }
+  }
+
+  /* ---- outlined ---- */
+  &[variant="outlined"] {
+    > :is(input, textarea) {
+      padding: 16px;
+      border: 1px solid var(--_line);
+      border-radius: var(--md-sys-shape-corner-extra-small);
+      transition: border-color var(--md-sys-motion-duration-short4), box-shadow var(--md-sys-motion-duration-short4);
+    }
+    &:hover > :is(input, textarea):not(:focus):not(:disabled) { border-color: var(--md-sys-color-on-surface); }
+    > :is(input, textarea):focus { box-shadow: inset 0 0 0 1px var(--_accent); }   /* 1px border + 1px = 2px ring */
+    > span { margin-inline-start: 12px; max-width: calc(100% - 24px); padding-inline: 4px; }
+    /* the floated label "cuts" the border using a background. If the field sits
+       on something other than the page surface, set --md-text-field-notch. */
+    &:has(> :is(input, textarea):is(:focus, :not(:placeholder-shown))) > span {
+      background-color: var(--md-text-field-notch, var(--md-sys-color-surface));
+      transform: translateY(-9px) scale(.75);
+    }
+    &:has(> :is(input, textarea):disabled) > :is(input, textarea) { border-color: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent); }
+  }
+}
+
+/* ---- search bar ---------------------------------------------------------- */
+label:has(> input[type="search"]) {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 8px;
+  min-width: 210px;
+  height: 56px;
+  padding-inline: 16px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  &::before {   /* magnifier as a mask so it takes the theme color */
+    content: "";
+    flex: none;
+    width: 24px;
+    height: 24px;
+    background-color: var(--md-sys-color-on-surface-variant);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.500-75.500T120-580q0-109 75.500-184.500T380-840q109 0 184.500 75.500T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.500-52.500T560-580q0-75-52.500-127.500T380-760q-75 0-127.500 52.500T200-580q0 75 52.500 127.500T380-400Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  > input[type="search"] {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: inherit;
+    caret-color: var(--md-sys-color-primary);
+    font: var(--md-sys-typescale-body-large);
+    letter-spacing: var(--md-sys-typescale-body-large-tracking);
+    appearance: none;
+  }
+  > input[type="search"]::placeholder { color: var(--md-sys-color-on-surface-variant); }
+  &:has(> input:focus-visible) { outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color); outline-offset: var(--md-sys-focus-ring-offset); }
+}

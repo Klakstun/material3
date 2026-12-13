@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Material 3 CSS — native elements, zero classes</title>
+<link rel="stylesheet" href="material3.css">
+<style>
+  /* Demo scaffolding only. The components below use NO classes and no custom tags. */
+  /* CSS-only theme switch. Switch off = light, on = dark, regardless of the OS
+     setting (the library itself follows the OS when you don't force anything). */
+  :root { color-scheme: light; }
+  :root:has(#dark-toggle:checked) { color-scheme: dark; }
+  main { max-width: 1040px; margin: 0 auto; padding: 8px 16px 96px; }
+  section { margin-block: 48px; }
+  section > h2 { margin-bottom: 4px; font: var(--md-sys-typescale-headline-small); }
+  section > p.lead { max-width: 70ch; margin-bottom: 8px; color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-medium); }
+  .cap { margin: 20px 0 6px; color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-label-large); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; align-items: start; }
+  .frame { overflow: hidden; border: 1px dashed var(--md-sys-color-outline-variant); border-radius: 12px; }
+  .frame.pad { padding: 16px; }
+  .swatch { display: flex; align-items: end; min-height: 56px; padding: 8px; border-radius: 12px; font: var(--md-sys-typescale-label-small); }
+  .box { display: grid; place-items: center; width: 88px; height: 64px; background: var(--md-sys-color-surface-container-low); font: var(--md-sys-typescale-label-medium); }
+  .scale > * { margin: 0 0 6px; }
+  .split { display: flex; }
+  .split > :last-child { flex: 1; padding: 16px; }
+  .panel { padding: 16px; border-radius: 16px; }
+  .stack { display: grid; gap: 16px; }
+  .slot { position: absolute; inset-inline-end: 8px; inset-block-start: 50%; translate: 0 -50%; }
+  @media (max-width: 600px) { .split { flex-direction: column; } .split > nav { width: 100%; flex-direction: row; padding: 8px; } }
+</style>
+</head>
+<body>
+
+<header sticky>
+  <h1>Material 3 CSS</h1>
+  <menu><li><label><input type="checkbox" role="switch" id="dark-toggle"> Dark</label></li></menu>
+</header>
+
+<main>
+
+<section>
+  <h2>How to read this page</h2>
+  <p class="lead">Everything here is plain HTML. Linking <code>material3.css</code> is the only setup: <code>&lt;button&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;dialog&gt;</code>, <code>&lt;nav&gt;</code> and friends restyle themselves. Where HTML has several looks for one element, an attribute picks it, e.g. <code>variant="tonal"</code>. No JavaScript runs here; the Dark switch is a checkbox plus a <code>:has()</code> rule. Dashed frames are demo scaffolding.</p>
+</section>
+
+<!-- ===================================================================== -->
+<section>
+  <h2>Design tokens</h2>
+  <p class="lead">Colors are custom properties holding <code>light-dark()</code> pairs, so one declaration covers both themes.</p>
+  <p class="cap">Color roles</p>
+  <div class="grid">
+    <div class="swatch" style="background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary)">primary / on-primary</div>
+    <div class="swatch" style="background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container)">primary-container</div>
+    <div class="swatch" style="background:var(--md-sys-color-secondary);color:var(--md-sys-color-on-secondary)">secondary</div>
+    <div class="swatch" style="background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)">secondary-container</div>
+    <div class="swatch" style="background:var(--md-sys-color-tertiary);color:var(--md-sys-color-on-tertiary)">tertiary</div>
+    <div class="swatch" style="background:var(--md-sys-color-error);color:var(--md-sys-color-on-error)">error</div>
+    <div class="swatch" style="background:var(--md-sys-color-surface-dim)">surface-dim</div>
+    <div class="swatch" style="background:var(--md-sys-color-surface-bright)">surface-bright</div>
+    <div class="swatch" style="background:var(--md-sys-color-surface-container-low)">container-low</div>
+    <div class="swatch" style="background:var(--md-sys-color-surface-container)">container</div>
+    <div class="swatch" style="background:var(--md-sys-color-surface-container-high)">container-high</div>
+    <div class="swatch" style="background:var(--md-sys-color-inverse-surface);color:var(--md-sys-color-inverse-on-surface)">inverse-surface</div>
+    <div class="swatch" style="border:2px solid var(--md-sys-color-outline)">outline</div>
+    <div class="swatch" style="border:2px solid var(--md-sys-color-outline-variant)">outline-variant</div>
+  </div>
+
+  <p class="cap">Native text elements, then the full scale via <code>typescale="…"</code></p>
+  <div class="scale">
+    <h1>h1 headline large</h1><h2>h2 headline medium</h2><h3>h3 headline small</h3>
+    <h4>h4 title large</h4><h5>h5 title medium</h5><h6>h6 title small</h6>
+    <p>p body large: the quick brown fox jumps over the lazy dog</p>
+    <p typescale="display-large">Display large</p>
+    <p typescale="display-medium">Display medium</p>
+    <p typescale="display-small">Display small</p>
+    <p typescale="body-medium">Body medium</p>
+    <p typescale="body-small">Body small</p>
+    <p typescale="label-large">Label large</p>
+    <p typescale="label-medium">Label medium</p>
+    <p typescale="label-small">Label small</p>
+  </div>
+
+  <p class="cap">Shape: none, extra-small, small, medium, large, extra-large, full</p>
+  <div class="row">
+    <div class="box" style="border-radius:var(--md-sys-shape-corner-none)">none</div>
+    <div class="box" style="border-radius:var(--md-sys-shape-corner-extra-small)">xs</div>
+    <div class="box" style="border-radius:var(--md-sys-shape-corner-small)">s</div>
+    <div class="box" style="border-radius:var(--md-sys-shape-corner-medium)">m</div>
+    <div class="box" style="border-radius:var(--md-sys-shape-corner-large)">l</div>
+    <div class="box" style="border-radius:var(--md-sys-shape-corner-extra-large)">xl</div>
+    <div class="box" style="border-radius:var(--md-sys-shape-corner-full)">full</div>
+  </div>
+  <p class="cap">Elevation 0 to 5</p>
+  <div class="row" style="gap:20px;padding:8px">
+    <div class="box" style="border-radius:12px;box-shadow:var(--md-sys-elevation-0)">0</div>
+    <div class="box" style="border-radius:12px;box-shadow:var(--md-sys-elevation-1)">1</div>
+    <div class="box" style="border-radius:12px;box-shadow:var(--md-sys-elevation-2)">2</div>
+    <div class="box" style="border-radius:12px;box-shadow:var(--md-sys-elevation-3)">3</div>
+    <div class="box" style="border-radius:12px;box-shadow:var(--md-sys-elevation-4)">4</div>
+    <div class="box" style="border-radius:12px;box-shadow:var(--md-sys-elevation-5)">5</div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<section>
+  <h2>Buttons</h2>
+  <p class="lead">A bare <code>&lt;button&gt;</code> is the filled button. <code>&lt;a role="button"&gt;</code> and <code>&lt;input type="submit"&gt;</code> look identical.</p>
+  <p class="cap">Variants</p>
+  <div class="row">
+    <button>Filled</button>
+    <button variant="tonal">Tonal</button>
+    <button variant="outlined">Outlined</button>
+    <button variant="text">Text</button>
+    <button variant="elevated">Elevated</button>
+  </div>
+  <p class="cap">With a leading icon (<code>icon="…"</code>)</p>
+  <div class="row">
+    <button icon="＋">New item</button>
+    <button variant="tonal" icon="✎">Edit</button>
+    <button variant="outlined" icon="⤓">Download</button>
+    <button variant="text" icon="♥">Like</button>
+    <button variant="elevated" icon="☆">Save</button>
+  </div>
+  <p class="cap">Disabled (native <code>disabled</code>)</p>
+  <div class="row">
+    <button disabled>Filled</button>
+    <button variant="tonal" disabled>Tonal</button>
+    <button variant="outlined" disabled>Outlined</button>
+    <button variant="text" disabled>Text</button>
+    <button variant="elevated" disabled>Elevated</button>
+  </div>
+  <p class="cap">Links and form inputs share the look</p>
+  <div class="row">
+    <a role="button" href="#buttons" variant="tonal">Link as button</a>
+    <input type="submit" value="Input submit">
+    <input type="reset" value="Input reset" variant="outlined">
+  </div>
+  <p class="cap">Long labels stay on one line and stop at the container edge</p>
+  <div class="frame pad" style="max-width:320px"><button>A very long button label that cannot fit</button></div>
+</section>
+
+<section>
+  <h2>Icon buttons and FABs</h2>
+  <p class="cap">Icon buttons: standard, filled, tonal, outlined, disabled</p>
+  <div class="row">
+    <button variant="icon" aria-label="Favorite">♥</button>
+    <button variant="icon-filled" aria-label="Add">＋</button>
+    <button variant="icon-tonal" aria-label="Settings">⚙</button>
+    <button variant="icon-outlined" aria-label="Share">⇪</button>
+    <button variant="icon" aria-label="Disabled" disabled>♥</button>
+  </div>
+  <p class="cap">Toggles use the native <code>aria-pressed</code> (false, then true)</p>
+  <div class="row">
+    <button variant="icon" aria-pressed="false" aria-label="Like">♡</button>
+    <button variant="icon" aria-pressed="true" aria-label="Liked">♥</button>
+    <button variant="icon-filled" aria-pressed="false" aria-label="Star">☆</button>
+    <button variant="icon-filled" aria-pressed="true" aria-label="Starred">★</button>
+    <button variant="icon-tonal" aria-pressed="false" aria-label="Star">☆</button>
+    <button variant="icon-tonal" aria-pressed="true" aria-label="Starred">★</button>
+    <button variant="icon-outlined" aria-pressed="false" aria-label="Star">☆</button>
+    <button variant="icon-outlined" aria-pressed="true" aria-label="Starred">★</button>
+  </div>
+  <p class="cap">FABs: small, regular, large, extended, tones</p>
+  <div class="row">
+    <button variant="fab-small" aria-label="Add">＋</button>
+    <button variant="fab" aria-label="Edit">✎</button>
+    <button variant="fab-large" aria-label="Compose">✎</button>
+    <button variant="fab-extended" icon="✎">Compose</button>
+    <button variant="fab" tone="primary" aria-label="Add">＋</button>
+    <button variant="fab" tone="secondary" aria-label="Add">＋</button>
+    <button variant="fab" tone="tertiary" aria-label="Add">＋</button>
+    <button variant="fab" tone="surface" aria-label="Add">＋</button>
+  </div>
+</section>
+
+<section>
+  <h2>Cards</h2>
+  <p class="lead">An <code>&lt;article&gt;</code> is a card. A link inside the heading makes the whole card clickable.</p>
+  <div class="grid">
+    <article>
+      <h2>Elevated card</h2>
+      <p>Low container with a level-1 shadow. Good for separating content from a busy background.</p>
+      <footer><button variant="text">Dismiss</button><button variant="tonal">Open</button></footer>
+    </article>
+    <article variant="filled"><h2>Filled card</h2><p>Highest surface container, no shadow. Quiet but distinct.</p></article>
+    <article variant="outlined"><h2>Outlined card</h2><p>Surface fill and an outline-variant border for the lowest visual weight.</p></article>
+    <article><h2><a href="#cards">Clickable card</a></h2><p>Hover me: shadow rises and the state layer appears. Tab to me for the focus ring.</p></article>
+    <article variant="filled" data-state="dragged"><h2>Dragged</h2><p>Forced with <code>data-state="dragged"</code>.</p></article>
+    <article variant="outlined" aria-disabled="true"><h2>Disabled</h2><p>Content drops to 38% opacity.</p></article>
+    <article variant="outlined"><h2>Long content</h2><p>Supercalifragilisticexpialidocious_and_a_very_long_unbroken_string_that_would_normally_overflow_the_container_width.</p></article>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<section>
+  <h2>Text fields</h2>
+  <p class="lead">A <code>&lt;label&gt;</code> wrapping an <code>&lt;input placeholder=" "&gt;</code>, a <code>&lt;span&gt;</code> for the label text and an optional <code>&lt;small&gt;</code>. The placeholder is how CSS knows the field is empty, so the label can float. The email field below validates natively: edit it, then click away.</p>
+  <div class="grid">
+    <label><input placeholder=" "><span>Filled</span><small>Supporting text</small></label>
+    <label variant="outlined"><input placeholder=" "><span>Outlined</span><small>Supporting text</small></label>
+    <label variant="outlined"><input type="email" placeholder=" " required value="not-an-email"><span>Email (native validation)</span><small>Enter a valid email address</small></label>
+    <label><input placeholder=" " value="Forced error" aria-invalid="true"><span>Filled, aria-invalid</span><small>Marked invalid with aria-invalid</small></label>
+    <label><input placeholder=" " disabled value="Can't edit"><span>Disabled filled</span></label>
+    <label variant="outlined"><input placeholder=" " disabled value="Can't edit"><span>Disabled outlined</span></label>
+    <label variant="outlined"><textarea placeholder=" " rows="3"></textarea><span>Multi-line</span></label>
+    <label><input type="search" placeholder="Search components" aria-label="Search"></label>
+  </div>
+</section>
+
+<section>
+  <h2>Selection controls</h2>
+  <div class="grid">
+    <div>
+      <p class="cap">Checkbox: off, on, invalid, disabled</p>
+      <div class="row" style="gap:0 16px">
+        <label><input type="checkbox"> Off</label>
+        <label><input type="checkbox" checked> On</label>
+        <label><input type="checkbox" aria-invalid="true"> Invalid</label>
+        <label><input type="checkbox" checked disabled> Disabled</label>
+      </div>
+    </div>
+    <div>
+      <p class="cap">Radio group</p>
+      <div class="row" style="gap:0 16px">
+        <label><input type="radio" name="size" checked> Small</label>
+        <label><input type="radio" name="size"> Medium</label>
+        <label><input type="radio" name="size" disabled> Large</label>
+      </div>
+    </div>
+    <div>
+      <p class="cap">Switch: <code>role="switch"</code> on a checkbox</p>
+      <div class="row" style="gap:0 16px">
+        <label><input type="checkbox" role="switch"> Wi-Fi</label>
+        <label><input type="checkbox" role="switch" checked> Bluetooth</label>
+        <label><input type="checkbox" role="switch" disabled> Locked</label>
+      </div>
+    </div>
+    <div>
+      <p class="cap">Slider (native range, themed with accent-color)</p>
+      <input type="range" value="40" aria-label="Volume">
+      <input type="range" value="70" disabled aria-label="Disabled volume">
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Chips</h2>
+  <p class="cap">Assist, filter (click them: real checkboxes), input, suggestion</p>
+  <div class="row">
+    <button variant="assist" icon="📅">Add to calendar</button>
+    <button variant="assist" elevated>Elevated assist</button>
+    <label variant="chip"><input type="checkbox"> Unselected</label>
+    <label variant="chip"><input type="checkbox" checked> Selected</label>
+    <button variant="input">Design</button>
+    <button variant="input">Engineering</button>
+    <button variant="suggestion">Try the dark theme</button>
+    <button variant="suggestion" disabled>Disabled</button>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<section>
+  <h2>Navigation</h2>
+  <p class="cap">Top app bars (<code>&lt;header&gt;</code>): small, center, medium, large</p>
+  <div class="grid">
+    <div class="frame"><header variant="small"><button variant="icon" aria-label="Menu">☰</button><h2>Inbox</h2><menu><li><button variant="icon" aria-label="Search">⌕</button></li><li><button variant="icon" aria-label="More">⋮</button></li></menu></header></div>
+    <div class="frame"><header variant="center"><button variant="icon" aria-label="Back">←</button><h2>Center aligned</h2><menu><li><button variant="icon" aria-label="More">⋮</button></li></menu></header></div>
+    <div class="frame"><header variant="medium"><button variant="icon" aria-label="Back">←</button><menu><li><button variant="icon" aria-label="More">⋮</button></li></menu><h2>Medium app bar</h2></header></div>
+    <div class="frame"><header variant="large" scrolled><button variant="icon" aria-label="Back">←</button><menu><li><button variant="icon" aria-label="More">⋮</button></li></menu><h2>Large app bar, scrolled</h2></header></div>
+  </div>
+
+  <p class="cap">Navigation bar (<code>&lt;nav&gt;</code>): with icons, and plain text only</p>
+  <div class="grid">
+    <div class="frame"><nav>
+      <a href="#navigation" icon="⌂" aria-current="page">Home</a>
+      <a href="#navigation" icon="⌕">Search</a>
+      <a href="#navigation" icon="☺">Profile</a>
+    </nav></div>
+    <div class="frame"><nav>
+      <a href="#navigation">Home</a>
+      <a href="#navigation" aria-current="page">Search</a>
+      <a href="#navigation">Profile</a>
+    </nav></div>
+  </div>
+
+  <p class="cap">Rail and drawer (<code>nav variant="rail | drawer"</code>)</p>
+  <div class="grid">
+    <div class="frame split">
+      <nav variant="rail">
+        <a href="#navigation" icon="✉" aria-current="page">Mail</a>
+        <a href="#navigation" icon="☆">Starred</a>
+        <a href="#navigation" icon="⚙">Settings</a>
+      </nav>
+      <div>Content area next to a rail.</div>
+    </div>
+    <div class="frame">
+      <nav variant="drawer">
+        <h2>Mail</h2>
+        <a href="#navigation" icon="✉" aria-current="page">Inbox</a>
+        <a href="#navigation" icon="➤">Sent</a>
+        <a href="#navigation" icon="✎">Drafts</a>
+        <hr>
+        <a href="#navigation" icon="⚙">Settings</a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Feedback</h2>
+  <p class="cap">Dialog: the native <code>&lt;dialog&gt;</code>. Left is rendered in place (<code>static</code>); right opens with the <code>popover</code> attribute, no JS</p>
+  <div class="grid">
+    <div class="frame pad" style="background:var(--md-sys-color-surface-dim)">
+      <dialog static>
+        <h2>Discard draft?</h2>
+        <p>Your changes haven't been saved. You can't undo this.</p>
+        <footer><button>Cancel</button><button>Discard</button></footer>
+      </dialog>
+    </div>
+    <div>
+      <button popovertarget="dlg">Open dialog</button>
+      <dialog popover id="dlg">
+        <h2>Delete this item?</h2>
+        <p>Press Esc, click outside, or use a button to close.</p>
+        <footer>
+          <button popovertarget="dlg" popovertargetaction="hide">Cancel</button>
+          <button popovertarget="dlg" popovertargetaction="hide" variant="tonal">Delete</button>
+        </footer>
+      </dialog>
+    </div>
+  </div>
+
+  <p class="cap">Snackbars (<code>role="status"</code>)</p>
+  <div class="row">
+    <p role="status">Message archived <button>Undo</button></p>
+    <p role="status">Connection lost. Retrying in the background… <button>Retry</button><button variant="icon" aria-label="Close">✕</button></p>
+  </div>
+
+  <p class="cap">Tooltips: hover or Tab to the button (the third is pinned open)</p>
+  <div class="row" style="padding-top:44px">
+    <button variant="icon" aria-label="Add to favorites">♥<span role="tooltip">Add to favorites</span></button>
+    <button variant="icon" aria-label="Settings">⚙<span role="tooltip" position="bottom">Settings</span></button>
+    <button variant="icon-tonal" aria-label="Share" open>⇪<span role="tooltip">Pinned with the open attribute</span></button>
+  </div>
+
+  <p class="cap">Linear progress: determinate, indeterminate</p>
+  <div class="grid">
+    <progress value="35" max="100" aria-label="35 percent">35%</progress>
+    <progress value="70" max="100" aria-label="70 percent">70%</progress>
+    <progress aria-label="Loading"></progress>
+  </div>
+  <p class="cap">Circular progress (<code>variant="circular"</code>; determinate also needs <code>--value</code>)</p>
+  <div class="row">
+    <progress variant="circular" size="small" value="25" max="100" style="--value:25" aria-label="25 percent"></progress>
+    <progress variant="circular" value="65" max="100" style="--value:65" aria-label="65 percent"></progress>
+    <progress variant="circular" size="large" value="90" max="100" style="--value:90" aria-label="90 percent"></progress>
+    <progress variant="circular" aria-label="Loading"></progress>
+  </div>
+</section>
+
+<section>
+  <h2>Lists, menus, badges, dividers, segmented buttons</h2>
+  <div class="grid">
+    <div>
+      <p class="cap">List: <code>&lt;menu&gt;</code> (one-line, two-line, leading, trailing, selected, interactive)</p>
+      <div class="frame"><menu>
+        <li>One-line item</li>
+        <hr inset>
+        <li leading="☺" trailing="12:30">Ada Lovelace<small>Notes on the Analytical Engine</small></li>
+        <li leading="✉" aria-current="true">Selected item<small>Uses the secondary container</small></li>
+        <li><a href="#lists">Interactive item (a real link)</a></li>
+        <li aria-disabled="true">Disabled item</li>
+      </menu></div>
+    </div>
+    <div>
+      <p class="cap">Menu: <code>&lt;menu variant="menu"&gt;</code> or <code>&lt;menu popover&gt;</code></p>
+      <menu variant="menu">
+        <li icon="✂" shortcut="⌘X"><button>Cut</button></li>
+        <li icon="⧉" shortcut="⌘C"><button>Copy</button></li>
+        <li icon="⎘" shortcut="⌘V" aria-current="true"><button>Paste</button></li>
+        <hr>
+        <li aria-disabled="true">Disabled</li>
+        <li><a href="#lists">A real link</a></li>
+      </menu>
+    </div>
+    <div>
+      <p class="cap">Badges (<code>&lt;mark&gt;</code>)</p>
+      <div class="row">
+        <mark></mark>
+        <mark>3</mark>
+        <mark>99+</mark>
+        <button variant="icon" aria-label="Mail, 5 unread">✉<mark corner>5</mark></button>
+      </div>
+      <p class="cap">Divider (<code>&lt;hr&gt;</code>)</p>
+      <hr>
+      <p class="cap">Segmented buttons: radios (single) and checkboxes (multi)</p>
+      <fieldset variant="segmented">
+        <legend>View</legend>
+        <label><input type="radio" name="seg" checked> Day</label>
+        <label><input type="radio" name="seg"> Week</label>
+        <label><input type="radio" name="seg"> Month</label>
+      </fieldset>
+      <div style="height:12px"></div>
+      <fieldset variant="segmented">
+        <legend>Text style</legend>
+        <label><input type="checkbox" checked> Bold</label>
+        <label><input type="checkbox"> Italic</label>
+        <label><input type="checkbox" checked> Underline</label>
+      </fieldset>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<section id="states">
+  <h2>States and accessibility</h2>
+  <p class="lead">State layers are 8% hover, 10% focus, 10% pressed, 16% dragged. Forced here with <code>data-state</code> so you can see them at rest. Because every component is a real native element, keyboard focus, forms, links and <code>disabled</code> work without any extra attributes: Tab through the page.</p>
+  <p class="cap">Forced states</p>
+  <div class="row">
+    <button data-state="hover">Hover</button>
+    <button data-state="focus">Focus</button>
+    <button data-state="pressed">Pressed</button>
+    <button variant="tonal" data-state="hover">Hover</button>
+    <button variant="outlined" data-state="focus">Focus</button>
+    <button variant="text" data-state="pressed">Pressed</button>
+  </div>
+</section>
+
+<section>
+  <h2>Practical combinations</h2>
+  <div class="grid">
+    <article>
+      <h2>Sign in</h2>
+      <p>Use your account to continue.</p>
+      <form class="stack" action="#" style="margin-top:8px;--md-text-field-notch:var(--md-sys-color-surface-container-low)">
+        <label variant="outlined"><input type="email" placeholder=" " autocomplete="email"><span>Email</span></label>
+        <label variant="outlined"><input type="password" placeholder=" " autocomplete="current-password"><span>Password</span></label>
+        <label><input type="checkbox"> Keep me signed in</label>
+        <footer style="display:flex;justify-content:flex-end;gap:8px"><button type="button" variant="text">Create account</button><button type="submit">Sign in</button></footer>
+      </form>
+    </article>
+
+    <div class="frame">
+      <menu>
+        <li style="padding-inline-end:80px">Notifications<small>Push alerts on this device</small><span class="slot"><label><input type="checkbox" role="switch" checked aria-label="Notifications"></label></span></li>
+        <hr inset>
+        <li style="padding-inline-end:80px">Sync over Wi-Fi only<small>Saves mobile data</small><span class="slot"><label><input type="checkbox" role="switch" aria-label="Wi-Fi only"></label></span></li>
+        <hr inset>
+        <li style="padding-inline-end:80px">Backups<small>Weekly, encrypted</small><span class="slot"><label><input type="checkbox" role="switch" checked aria-label="Backups"></label></span></li>
+      </menu>
+    </div>
+
+    <article variant="outlined">
+      <h2>Filters</h2>
+      <div class="row" style="margin-bottom:12px">
+        <label variant="chip"><input type="checkbox" checked> Open now</label>
+        <label variant="chip"><input type="checkbox"> Vegan</label>
+        <label variant="chip"><input type="checkbox"> Delivery</label>
+      </div>
+      <progress aria-label="Searching"></progress>
+      <footer><button variant="tonal">Reset</button><button>Show 24 places</button></footer>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Light and dark, side by side</h2>
+  <p class="lead">Same markup, forced with <code>data-theme="light"</code> and <code>data-theme="dark"</code> on a wrapper, regardless of your OS setting.</p>
+  <div class="grid">
+    <div class="panel" data-theme="light">
+      <article variant="filled"><h2>Light theme</h2><p>Roles resolve to the light side of every <code>light-dark()</code> pair.</p>
+        <div class="row"><button>Primary</button><button variant="outlined">Outlined</button><mark>2</mark></div></article>
+      <div style="margin-top:16px"><label variant="outlined"><input placeholder=" "><span>Light field</span></label></div>
+    </div>
+    <div class="panel" data-theme="dark">
+      <article variant="filled"><h2>Dark theme</h2><p>Roles resolve to the dark side of every <code>light-dark()</code> pair.</p>
+        <div class="row"><button>Primary</button><button variant="outlined">Outlined</button><mark>2</mark></div></article>
+      <div style="margin-top:16px"><label variant="outlined"><input placeholder=" "><span>Dark field</span></label></div>
+    </div>
+  </div>
+</section>
+
+</main>
+</body>
+</html>

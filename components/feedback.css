@@ -1,0 +1,155 @@
+/* feedback.css — dialog, snackbar, tooltip, progress.
+
+   DIALOG: the native <dialog>. Open it with no JavaScript by adding `popover`:
+     <button popovertarget="d1">Open</button>
+     <dialog popover id="d1">
+       <h2>Title</h2><p>Body</p>
+       <footer><button variant="text" popovertarget="d1" popovertargetaction="hide">Close</button></footer>
+     </dialog>
+   (Esc and click-outside close it.) Add `static` to render it in place, for
+   documentation or layout previews.
+
+   SNACKBAR: any element with role="status". Add `popover` for top-layer use.
+
+   TOOLTIP: <button>…<span role="tooltip">Text</span></button>, shown on hover
+   and keyboard focus. position="bottom" flips it below; `open` pins it open.
+
+   PROGRESS: the native <progress>; variant="circular" for the round one. */
+
+/* ---- dialog ---------------------------------------------------------------------- */
+dialog {
+  box-sizing: border-box;
+  min-width: 280px;
+  max-width: min(560px, calc(100% - 48px));
+  max-height: calc(100% - 48px);
+  padding: 24px;
+  overflow: auto;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+  box-shadow: var(--md-sys-elevation-3);
+  font: var(--md-sys-typescale-body-medium);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+  /* display only when actually showing, so we never override the UA "closed" state */
+  &:is([open], :popover-open) { display: flex; flex-direction: column; gap: 16px; }
+  &[static] { position: static; display: flex; flex-direction: column; gap: 16px; margin: 0; }
+  > :is(h1, h2, h3) { margin: 0; color: var(--md-sys-color-on-surface); font: var(--md-sys-typescale-headline-small); letter-spacing: var(--md-sys-typescale-headline-small-tracking); }
+  > p { margin: 0; font: inherit; letter-spacing: inherit; }
+  > footer, > form > footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  &::backdrop { background-color: color-mix(in srgb, var(--md-sys-color-scrim, #000) 32%, transparent); }
+  /* buttons inside a dialog footer default to the text style */
+  > footer button:not([variant]) { --_bg: transparent; --_fg: var(--md-sys-color-primary); --_pad: 12px; --_shadow-hover: none; }
+}
+
+/* ---- snackbar ---------------------------------------------------------------------- */
+[role="status"] {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: min(560px, 100%);
+  min-height: 48px;
+  margin: 0;
+  padding: 6px 8px 6px 16px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  background-color: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+  box-shadow: var(--md-sys-elevation-3);
+  font: var(--md-sys-typescale-body-medium);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+  > :is(button, a) { margin-inline-start: auto; flex: none; }
+  /* action buttons: text style in the inverse-primary color */
+  > button:not([variant]) { --_bg: transparent; --_fg: var(--md-sys-color-inverse-primary); --_pad: 12px; --_shadow-hover: none; }
+  > button[variant^="icon"] { --_fg: var(--md-sys-color-inverse-on-surface); }
+  &[popover]:not(:popover-open) { display: none; }
+  &[popover] { inset: auto auto 16px 16px; }   /* bottom-start of the viewport */
+}
+
+/* ---- tooltip ------------------------------------------------------------------------- */
+:is(button, a, [tabindex]):has(> [role="tooltip"]) { position: relative; }
+[role="tooltip"] {
+  position: absolute;
+  z-index: 20;
+  inset-inline-start: 50%;
+  bottom: calc(100% + 4px);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 200px;
+  padding: 4px 8px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  background-color: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+  font: var(--md-sys-typescale-body-small);
+  letter-spacing: var(--md-sys-typescale-body-small-tracking);
+  text-align: start;
+  white-space: normal;
+  visibility: hidden;
+  opacity: 0;
+  translate: -50% 4px;
+  pointer-events: none;
+  transition: opacity var(--md-sys-motion-duration-short4), translate var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard), visibility var(--md-sys-motion-duration-short4);
+  &[position="bottom"] { bottom: auto; top: calc(100% + 4px); translate: -50% -4px; }
+}
+:is(:hover, :focus-visible, [open]) > [role="tooltip"] { visibility: visible; opacity: 1; translate: -50% 0; }
+[open] > [role="tooltip"] { visibility: visible; opacity: 1; translate: -50% 0; }
+
+/* ---- progress (linear) -------------------------------------------------------------------
+   Determinate: <progress value="60" max="100">    Indeterminate: <progress> (no value) */
+progress {
+  appearance: none;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 4px;
+  margin: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-primary);
+  vertical-align: middle;
+  &::-webkit-progress-bar { background: transparent; }
+  &::-webkit-progress-value { border-radius: var(--md-sys-shape-corner-full); background-color: var(--md-sys-color-primary); transition: width var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard); }
+  &::-moz-progress-bar { border-radius: var(--md-sys-shape-corner-full); background-color: var(--md-sys-color-primary); }
+  /* indeterminate: a 40%-wide bar sliding across, painted on the element itself
+     because browsers expose no pseudo-element for the indeterminate state */
+  &:indeterminate {
+    background-image: linear-gradient(var(--md-sys-color-primary), var(--md-sys-color-primary));
+    background-repeat: no-repeat;
+    background-size: 40% 100%;
+    animation: md-progress-slide 1.6s var(--md-sys-motion-easing-standard) infinite;
+  }
+  &:indeterminate::-moz-progress-bar { background: transparent; }
+}
+@keyframes md-progress-slide { from { background-position-x: -66.7%; } to { background-position-x: 166.7%; } }
+
+/* ---- progress (circular) --------------------------------------------------------------------
+   <progress variant="circular" value="65" max="100" style="--value: 65"></progress>
+   A native <progress> can't expose its value to CSS, so determinate circular
+   progress needs --value (0-100) alongside the real attributes (kept for
+   accessibility). With no value attribute it spins. size="small | large". */
+progress[variant="circular"] {
+  --_size: 48px;
+  --_width: 4px;
+  --value: 0;
+  width: var(--_size);
+  height: var(--_size);
+  border-radius: 50%;
+  background: conic-gradient(var(--md-sys-color-primary) calc(var(--value) * 1%), transparent 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--_width) - .5px), #000 calc(100% - var(--_width)));
+  display: inline-block;
+  &::-webkit-progress-value, &::-moz-progress-bar { background: transparent; }
+  &:indeterminate { --value: 30; background: conic-gradient(var(--md-sys-color-primary) 30%, transparent 0); animation: md-progress-spin 1.4s linear infinite; }
+  &[size="small"] { --_size: 24px; --_width: 3px; }
+  &[size="large"] { --_size: 72px; --_width: 6px; }
+}
+@keyframes md-progress-spin { to { transform: rotate(1turn); } }
+
+/* Reduced motion: keep the "busy" signal but slow it way down */
+@media (prefers-reduced-motion: reduce) {
+  progress:indeterminate { animation-duration: 5s; }
+  progress[variant="circular"]:indeterminate { animation-duration: 6s; }
+}

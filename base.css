@@ -1,0 +1,40 @@
+/* base.css — behavior shared by every pressable native element.
+
+   1. STATE LAYER: a translucent overlay in the content color. Painted through
+      a registered number --md-state feeding a background-image gradient, so it
+      animates and needs no pseudo-element. Consequence: components set
+      `background-color`, never the `background` shorthand.
+   2. FOCUS RING: one rule for every natively focusable element. Because the
+      elements are real <button>/<a>/<input>, :focus-visible just works. */
+
+@property --md-state { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+:is(
+  button, input:is([type="button"], [type="submit"], [type="reset"]), a[role="button"],
+  label[variant="chip"], fieldset[variant="segmented"] > label,
+  menu > li:has(> :is(a, button)),
+  article:has(> :is(h1, h2, h3, h4) > a)
+) {
+  --_layer: color-mix(in srgb, currentColor calc(var(--md-state) * 100%), transparent);
+  background-image: linear-gradient(var(--_layer), var(--_layer));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    --md-state var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard),
+    box-shadow var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+
+  &:hover, &[data-state="hover"]  { --md-state: var(--md-sys-state-hover-opacity); }
+  &:is(:focus-visible, :has(:focus-visible)), &[data-state="focus"] { --md-state: var(--md-sys-state-focus-opacity); }
+  &:active, &[data-state="pressed"] { --md-state: var(--md-sys-state-pressed-opacity); }
+  &[data-state="dragged"] { --md-state: var(--md-sys-state-dragged-opacity); }
+  &:is(:disabled, [aria-disabled="true"], :has(> :disabled)) { pointer-events: none; --md-state: 0; }
+}
+
+:is(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
+[data-state="focus"] {
+  outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color);
+  outline-offset: var(--md-sys-focus-ring-offset);
+}

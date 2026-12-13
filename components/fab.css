@@ -1,0 +1,36 @@
+/* fab.css — variant="fab | fab-small | fab-large | fab-extended"
+   Colors: tone="primary | secondary | tertiary | surface" (default is
+   primary-container). Extended FAB takes a label plus optional icon="✎". */
+:is(button, a)[variant^="fab"] {
+  --_bg: var(--md-sys-color-primary-container);
+  --_fg: var(--md-sys-color-on-primary-container);
+  --_size: 56px;
+  --_radius: var(--md-sys-shape-corner-large);
+  --_icon: 24px;
+  --_shadow: var(--md-sys-elevation-3);
+  --_shadow-hover: var(--md-sys-elevation-4);
+  flex: none;
+  width: var(--_size);
+  min-width: 0;
+  height: var(--_size);
+  padding: 0;
+  border-radius: var(--_radius);
+  font: var(--_icon)/1 var(--md-ref-typeface-icon);
+  letter-spacing: normal;
+  > :is(svg, img) { width: var(--_icon); height: var(--_icon); }
+  &:active { box-shadow: var(--md-sys-elevation-3); }
+}
+:is(button, a)[variant="fab-small"] { --_size: 40px; --_radius: var(--md-sys-shape-corner-medium); }
+:is(button, a)[variant="fab-large"] { --_size: 96px; --_radius: var(--md-sys-shape-corner-extra-large); --_icon: 36px; }
+:is(button, a)[variant="fab-extended"] {
+  width: auto;
+  min-width: 56px;
+  padding-inline: 16px;
+  font: var(--md-sys-typescale-label-large);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  &[icon]::before { font-size: 24px; }
+}
+:is(button, a)[variant^="fab"][tone="surface"]   { --_bg: var(--md-sys-color-surface-container-high); --_fg: var(--md-sys-color-primary); }
+:is(button, a)[variant^="fab"][tone="primary"]   { --_bg: var(--md-sys-color-primary); --_fg: var(--md-sys-color-on-primary); }
+:is(button, a)[variant^="fab"][tone="secondary"] { --_bg: var(--md-sys-color-secondary-container); --_fg: var(--md-sys-color-on-secondary-container); }
+:is(button, a)[variant^="fab"][tone="tertiary"]  { --_bg: var(--md-sys-color-tertiary-container); --_fg: var(--md-sys-color-on-tertiary-container); }

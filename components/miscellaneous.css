@@ -1,0 +1,168 @@
+/* miscellaneous.css — divider, list, menu, badge, segmented buttons. */
+
+/* ---- divider: <hr>  (hr[inset] indents it) ---------------------------------------------- */
+hr {
+  display: block;
+  box-sizing: border-box;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background-color: var(--md-sys-color-outline-variant);
+  &[inset] { margin-inline-start: 16px; }
+}
+
+/* ---- list & menu: <menu> -----------------------------------------------------------------
+   <menu> is a list of commands, which is exactly what an M3 list/menu is.
+   (<ul>/<ol> are NOT restyled, so ordinary prose lists stay untouched; add
+   variant="list" to a <ul> to get the same look.)
+
+     <menu>
+       <li leading="☺" trailing="12:30">Ada Lovelace<small>Notes on the Engine</small></li>
+       <li><a href="/inbox">A real link item</a></li>
+       <li aria-current="true">Selected</li>
+     </menu>
+
+   A <menu popover> or <menu variant="menu"> gets the elevated menu container.
+   Items containing an <a> or <button> are interactive (whole row clickable). */
+:is(menu, ul[variant="list"]) {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+  background-color: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+
+  > hr { margin: 8px 0; }
+  > li {
+    position: relative;
+    display: flex;
+    box-sizing: border-box;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 56px;
+    padding: 8px 16px;
+    font: var(--md-sys-typescale-body-large);
+    letter-spacing: var(--md-sys-typescale-body-large-tracking);
+    overflow-wrap: anywhere;
+    &:has(> small) { min-height: 72px; }
+    > small { display: block; color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-medium); letter-spacing: var(--md-sys-typescale-body-medium-tracking); }
+    &[leading] { padding-inline-start: 72px; }
+    &[leading]::before {
+      content: attr(leading);
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 16px;
+      translate: 0 -50%;
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--md-sys-shape-corner-full);
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      font: 24px/1 var(--md-ref-typeface-icon);
+    }
+    &[trailing] { padding-inline-end: 72px; }
+    &[trailing]::after {
+      content: attr(trailing);
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-end: 16px;
+      translate: 0 -50%;
+      color: var(--md-sys-color-on-surface-variant);
+      font: var(--md-sys-typescale-label-small);
+      letter-spacing: var(--md-sys-typescale-label-small-tracking);
+    }
+    &:is([aria-current]:not([aria-current="false"]), [aria-selected="true"]) { background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+    &[aria-disabled="true"] { opacity: var(--md-sys-state-disabled-content-opacity); pointer-events: none; }
+    /* the link/button inside an item: look inherited, hit area stretched over the row */
+    > :is(a, button) { all: unset; display: inline-flex; align-items: center; gap: 12px; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
+    > :is(a, button)::after { content: ""; position: absolute; inset: 0; }
+    > :is(a, button):focus-visible { outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color); outline-offset: -3px; }
+  }
+}
+
+/* menu container + denser items */
+:is(menu[popover], menu[variant="menu"]) {
+  min-width: 112px;
+  max-width: 280px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  background-color: var(--md-sys-color-surface-container);
+  box-shadow: var(--md-sys-elevation-2);
+  > li { min-height: 48px; padding-inline: 12px; font: var(--md-sys-typescale-label-large); letter-spacing: var(--md-sys-typescale-label-large-tracking); flex-direction: row; align-items: center; gap: 12px; }
+  > li[icon]::before { content: attr(icon); color: var(--md-sys-color-on-surface-variant); font: 24px/1 var(--md-ref-typeface-icon); }
+  > li[shortcut]::after { content: attr(shortcut); margin-inline-start: auto; padding-inline-start: 12px; color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-label-large); }
+}
+menu[popover]:not(:popover-open) { display: none; }
+
+/* ---- badge: <mark> ------------------------------------------------------------------------
+   Empty = 6px dot, with text = pill. `corner` pins it to the top-right of a
+   position:relative parent (e.g. an icon button). */
+mark {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding-inline: 4px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-error);
+  color: var(--md-sys-color-on-error);
+  font: var(--md-sys-typescale-label-small);
+  letter-spacing: var(--md-sys-typescale-label-small-tracking);
+  vertical-align: middle;
+  &:empty { min-width: 6px; width: 6px; height: 6px; padding: 0; }
+  &[corner] { position: absolute; inset-block-start: -4px; inset-inline-end: -4px; }
+}
+
+/* ---- segmented buttons: a <fieldset> of radio or checkbox labels ------------------------------
+   <fieldset variant="segmented">
+     <legend>View</legend>                       (visually hidden, still read by screen readers)
+     <label><input type="radio" name="v" checked> Day</label> …
+   Radios = single-select, checkboxes = multi-select. */
+fieldset[variant="segmented"] {
+  display: inline-flex;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: 40px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;                      /* clips state layers to the pill */
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-full);
+  > legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  > label {
+    position: relative;
+    display: flex;
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 48px;
+    padding-inline: 12px;
+    background-color: transparent;
+    color: var(--md-sys-color-on-surface);
+    font: var(--md-sys-typescale-label-large);
+    letter-spacing: var(--md-sys-typescale-label-large-tracking);
+    white-space: nowrap;
+    user-select: none;
+    & + label { border-inline-start: 1px solid var(--md-sys-color-outline); }
+    > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border-radius: 0; opacity: 0; cursor: pointer; appearance: none; outline-offset: -3px; }
+    > input::before, > input::after { content: none; }
+    &:has(> input:checked) { background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+    &:has(> input:checked)::before {
+      content: "";
+      width: 18px;
+      height: 18px;
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+    &:has(> input:disabled) { opacity: var(--md-sys-state-disabled-content-opacity); }
+  }
+}

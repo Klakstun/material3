@@ -1,0 +1,151 @@
+/* navigation.css — native landmarks become M3 navigation.
+
+   Top app bar   <header>            (direct child of <body>, or add variant="small")
+                 variant="small | center | medium | large"; `sticky` attribute pins it.
+                 Children: <button variant="icon">, <h1> title, <menu> for trailing actions.
+   Navigation bar <nav>              horizontal bar of <a> items (bottom navigation)
+   Rail           <nav variant="rail">
+   Drawer         <nav variant="drawer">  (optional <h2> heading and <hr> dividers)
+
+   Items are plain links: <a href="/" icon="⌂" aria-current="page">Home</a>
+   `icon` takes a glyph, emoji, or an icon-font ligature name. */
+
+/* ---- top app bar -------------------------------------------------------------- */
+:is(body > header, header[variant]) {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 4px;
+  min-height: 64px;
+  padding: 0 4px;
+  background-color: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  transition: background-color var(--md-sys-motion-duration-medium2);
+  > :is(h1, h2, h3) {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding-inline: 12px;
+    overflow: hidden;
+    font: var(--md-sys-typescale-title-large);
+    letter-spacing: var(--md-sys-typescale-title-large-tracking);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* trailing actions: <menu> inside a header is a toolbar, not a list */
+  > menu { display: flex; margin: 0 0 0 auto; padding: 0; list-style: none; background: none; box-shadow: none; }
+  > menu > li { display: flex; min-height: 0; padding: 0; }
+  &[sticky] { position: sticky; top: 0; z-index: 10; }
+  &[scrolled] { background-color: var(--md-sys-color-surface-container); }
+  &[variant="center"] > :is(h1, h2, h3) { text-align: center; }
+
+  /* medium / large: icons on row 1, headline drops to row 2 */
+  &:is([variant="medium"], [variant="large"]) { flex-wrap: wrap; align-content: space-between; padding-block: 8px 24px; }
+  &:is([variant="medium"], [variant="large"]) > :is(h1, h2, h3) { order: 1; flex-basis: 100%; align-self: end; padding-top: 8px; }
+  &[variant="medium"] { min-height: 112px; }
+  &[variant="medium"] > :is(h1, h2, h3) { font: var(--md-sys-typescale-headline-small); letter-spacing: var(--md-sys-typescale-headline-small-tracking); }
+  &[variant="large"] { min-height: 152px; padding-bottom: 28px; }
+  &[variant="large"] > :is(h1, h2, h3) { font: var(--md-sys-typescale-headline-medium); letter-spacing: var(--md-sys-typescale-headline-medium-tracking); }
+}
+
+/* ---- navigation bar (default <nav>) ---------------------------------------------- */
+nav {
+  display: flex;
+  box-sizing: border-box;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  height: 80px;
+  margin: 0;
+  padding: 12px 8px 16px;
+  background-color: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+  &[fixed] { position: fixed; inset: auto 0 0 0; z-index: 10; }    /* pin to the viewport bottom */
+
+  /* The item: a link. The "active indicator" pill is its ::before and holds the icon. */
+  > :is(a, button) {
+    all: unset;
+    --_ind: transparent;
+    --_ind-fg: var(--md-sys-color-on-surface-variant);
+    position: relative;
+    display: flex;
+    box-sizing: border-box;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    color: var(--md-sys-color-on-surface-variant);
+    font: var(--md-sys-typescale-label-medium);
+    letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+    text-align: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+
+    &::before {
+      content: "●";                         /* fallback glyph when no icon="" is given */
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 32px;
+      border-radius: var(--md-sys-shape-corner-full);
+      background-color: var(--_ind);
+      color: var(--_ind-fg);
+      font: 12px/1 var(--md-ref-typeface-icon);
+      transition: background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+    }
+    &[icon]::before { content: attr(icon); font-size: 24px; }
+    &:hover { --_ind: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent); color: var(--md-sys-color-on-surface); }
+    &:active { --_ind: color-mix(in srgb, var(--md-sys-color-on-surface) 10%, transparent); }
+    &:is([aria-current]:not([aria-current="false"]), [aria-selected="true"]) {
+      --_ind: var(--md-sys-color-secondary-container);
+      --_ind-fg: var(--md-sys-color-on-secondary-container);
+      color: var(--md-sys-color-on-surface);
+      font-weight: 700;
+    }
+    &:focus-visible { outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color); outline-offset: -2px; border-radius: var(--md-sys-shape-corner-large); }
+    &:is(:disabled, [aria-disabled="true"]) { opacity: var(--md-sys-state-disabled-content-opacity); pointer-events: none; }
+  }
+}
+
+/* ---- navigation rail -------------------------------------------------------------- */
+nav[variant="rail"] {
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 80px;
+  height: auto;
+  padding: 44px 0 56px;
+  background-color: var(--md-sys-color-surface);
+  > :is(a, button) { flex: none; width: 100%; }
+}
+
+/* ---- navigation drawer: same links, laid out as rows ------------------------------- */
+nav[variant="drawer"] {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  width: 360px;
+  max-width: 100%;
+  height: auto;
+  padding: 12px;
+  border-radius: 0 var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) 0;
+  background-color: var(--md-sys-color-surface-container-low);
+  > :is(h1, h2, h3) { margin: 0; padding: 18px 16px 10px; font: var(--md-sys-typescale-title-small); letter-spacing: var(--md-sys-typescale-title-small-tracking); }
+  > hr { margin: 8px 16px; }
+  > :is(a, button) {
+    flex: none;
+    flex-direction: row;
+    gap: 12px;
+    height: 56px;
+    padding-inline: 16px;
+    border-radius: var(--md-sys-shape-corner-full);
+    background-color: var(--_ind);
+    font: var(--md-sys-typescale-label-large);
+    letter-spacing: var(--md-sys-typescale-label-large-tracking);
+    text-align: start;
+    align-items: center;
+    &::before { width: 24px; height: 24px; border-radius: 0; background: none; color: inherit; }
+    &:is([aria-current]:not([aria-current="false"]), [aria-selected="true"]) { color: var(--md-sys-color-on-secondary-container); font-weight: inherit; }
+  }
+}

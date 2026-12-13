@@ -1,0 +1,26 @@
+/* icon-buttons.css — variant="icon | icon-filled | icon-tonal | icon-outlined"
+   Content: a glyph, an <svg>, or an icon-font ligature. Give it aria-label.
+   Toggle: use the native aria-pressed="true|false" attribute; CSS styles the
+   selected state, your code (or framework) flips the attribute. */
+:is(button, a, input):is([variant="icon"], [variant="icon-filled"], [variant="icon-tonal"], [variant="icon-outlined"]) {
+  --_bg: transparent;
+  --_fg: var(--md-sys-color-on-surface-variant);
+  --_shadow-hover: none;
+  flex: none;
+  width: 40px;
+  min-width: 0;
+  height: 40px;
+  padding: 0;
+  font: 24px/1 var(--md-ref-typeface-icon);
+  letter-spacing: normal;
+  > :is(svg, img) { width: 24px; height: 24px; }
+}
+:is(button, a)[variant="icon-filled"]   { --_bg: var(--md-sys-color-primary); --_fg: var(--md-sys-color-on-primary); }
+:is(button, a)[variant="icon-tonal"]    { --_bg: var(--md-sys-color-secondary-container); --_fg: var(--md-sys-color-on-secondary-container); }
+:is(button, a)[variant="icon-outlined"] { --_bw: 1px; --_border: var(--md-sys-color-outline); }
+
+/* toggle states */
+[variant="icon"][aria-pressed="true"]          { --_fg: var(--md-sys-color-primary); }
+[variant="icon-filled"][aria-pressed="false"]  { --_bg: var(--md-sys-color-surface-container-highest); --_fg: var(--md-sys-color-primary); }
+[variant="icon-tonal"][aria-pressed="false"]   { --_bg: var(--md-sys-color-surface-container-highest); --_fg: var(--md-sys-color-on-surface-variant); }
+[variant="icon-outlined"][aria-pressed="true"] { --_bg: var(--md-sys-color-inverse-surface); --_fg: var(--md-sys-color-inverse-on-surface); --_bw: 0px; }

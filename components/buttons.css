@@ -1,0 +1,66 @@
+/* buttons.css — <button>, <a role="button">, <input type=button|submit|reset>
+   become M3 buttons automatically (filled by default).
+   Pick another variant with an attribute:
+     variant="tonal | outlined | text | elevated"
+   Add a leading icon with icon="＋" (not available on <input>).
+   The skeleton is in :where() (zero specificity) so every variant, in this
+   file or in icon-buttons / fab / chips, wins without specificity fights. */
+:where(button, input:is([type="button"], [type="submit"], [type="reset"]), a[role="button"]) {
+  --_bg: var(--md-sys-color-primary);
+  --_fg: var(--md-sys-color-on-primary);
+  --_border: transparent;
+  --_bw: 0px;                       /* border width (outlined variants) */
+  --_pad: 24px;
+  --_shadow: none;
+  --_shadow-hover: var(--md-sys-elevation-1);
+
+  position: relative;
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 64px;
+  max-width: 100%;
+  height: 40px;
+  margin: 0;
+  padding-block: 0;
+  padding-inline: calc(var(--_pad) - var(--_bw));
+  border: var(--_bw) solid var(--_border);
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--_bg);
+  color: var(--_fg);
+  box-shadow: var(--_shadow);
+  font: var(--md-sys-typescale-label-large);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  white-space: nowrap;
+  text-decoration: none;
+  user-select: none;
+  vertical-align: middle;
+  appearance: none;
+
+  &:hover { box-shadow: var(--_shadow-hover, var(--_shadow)); }
+  > :is(svg, img) { width: 18px; height: 18px; flex: none; }
+  &[icon]::before { content: attr(icon); font: 18px/1 var(--md-ref-typeface-icon); }
+  &:is([icon], :has(> :is(svg, img))) { --_pad: 16px; padding-inline-end: calc(24px - var(--_bw)); }
+}
+
+:is(button, input, a)[variant="tonal"]    { --_bg: var(--md-sys-color-secondary-container); --_fg: var(--md-sys-color-on-secondary-container); }
+:is(button, input, a)[variant="outlined"] { --_bg: transparent; --_fg: var(--md-sys-color-primary); --_bw: 1px; --_border: var(--md-sys-color-outline); --_shadow-hover: none; }
+:is(button, input, a)[variant="text"]     { --_bg: transparent; --_fg: var(--md-sys-color-primary); --_pad: 12px; --_shadow-hover: none; }
+:is(button, input, a)[variant="text"]:is([icon], :has(> :is(svg, img))) { padding-inline-end: 16px; }
+:is(button, input, a)[variant="elevated"] { --_bg: var(--md-sys-color-surface-container-low); --_fg: var(--md-sys-color-primary); --_shadow: var(--md-sys-elevation-1); --_shadow-hover: var(--md-sys-elevation-2); }
+
+/* Disabled: native :disabled, or aria-disabled="true" on links.
+   12% container, 38% content (M3 values). Covers every button-like variant. */
+:is(button, input, a):is(:disabled, [aria-disabled="true"]) {
+  --_bg: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-disabled-container-opacity) * 100%), transparent);
+  --_fg: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-disabled-content-opacity) * 100%), transparent);
+  --_border: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-disabled-container-opacity) * 100%), transparent);
+  --_shadow: none;
+  --_shadow-hover: none;
+}
+:is(button, input, a):is(:disabled, [aria-disabled="true"]):is(
+  [variant="outlined"], [variant="text"], [variant="icon"], [variant="icon-outlined"],
+  [variant="assist"], [variant="suggestion"], [variant="input"]
+) { --_bg: transparent; }

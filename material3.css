@@ -1,0 +1,25 @@
+/* ==========================================================================
+   material3.css — the single entry point.
+   <link rel="stylesheet" href="material3/material3.css">
+
+   Everything lives in cascade layers (md.tokens < md.base < md.components),
+   so any *unlayered* CSS you write always beats the library, no !important.
+   Requires: @layer, :is(), :has(), light-dark(), color-mix(), @property.
+   ========================================================================== */
+@layer md.tokens, md.base, md.components;
+
+@import url("tokens.css")      layer(md.tokens);
+@import url("themes.css")      layer(md.tokens);
+@import url("typography.css")  layer(md.tokens);
+@import url("base.css")        layer(md.base);
+
+@import url("components/buttons.css")       layer(md.components);
+@import url("components/icon-buttons.css")  layer(md.components);
+@import url("components/fab.css")           layer(md.components);
+@import url("components/cards.css")         layer(md.components);
+@import url("components/text-fields.css")   layer(md.components);
+@import url("components/selection.css")     layer(md.components);
+@import url("components/chips.css")         layer(md.components);
+@import url("components/navigation.css")    layer(md.components);
+@import url("components/feedback.css")      layer(md.components);
+@import url("components/miscellaneous.css") layer(md.components);
